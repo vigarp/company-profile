@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CompanyProfile;
+use App\Models\Gallery;
 use App\Models\Service;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -29,7 +31,19 @@ class PageController extends Controller
      */
     public function about(): View
     {
-        return view('page.about');
+        $profile = CompanyProfile::current();
+
+        return view('page.about', compact('profile'));
+    }
+
+    /**
+     * Display the public gallery page.
+     */
+    public function gallery(): View
+    {
+        $galleries = Gallery::latest()->get();
+
+        return view('page.gallery', compact('galleries'));
     }
 
     /**

@@ -12,6 +12,33 @@ class Service extends Model
     use HasFactory;
 
     /**
+     * Daftar kategori layanan standar yang tersedia pada dropdown admin.
+     *
+     * @var list<string>
+     */
+    public const CATEGORIES = [
+        'Software Engineering',
+        'Mobile Development',
+        'Product Design',
+        'Cloud & DevOps',
+        'Cybersecurity',
+        'Enterprise Solutions',
+        'System Integration',
+        'Artificial Intelligence',
+        'Data Science',
+    ];
+
+    /**
+     * Daftar status layanan standar.
+     *
+     * @var list<string>
+     */
+    public const STATUSES = [
+        'Tersedia',
+        'Tidak Tersedia',
+    ];
+
+    /**
      * The attributes that are mass assignable.
      *
      * @var list<string>
